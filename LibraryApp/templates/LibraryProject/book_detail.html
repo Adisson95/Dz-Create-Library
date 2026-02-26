@@ -18,7 +18,11 @@
 
         <div class="book-actions">
             {% if book.is_available %}
-                <a href="{% url 'take-book' book.id %}" class="btn btn-take">Взять книгу</a>
+                <form action="{% url 'take-book' %}" method="post" class="take-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="book_id" value="{{ book.id }}">
+                    <button type="submit" class="btn btn-take">Взять книгу</button>
+                </form>
             {% else %}
                 <span class="btn btn-disabled">Нет в наличии</span>
             {% endif %}
