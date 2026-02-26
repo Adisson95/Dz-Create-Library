@@ -1,0 +1,58 @@
+{% extends 'LibraryProject/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/books-catalog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="books-catalog-div">
+    
+    <div class="books-output-div">
+        <h2>Профиль читателя</h2>
+        <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email|default:"не указан" }}</p>
+        <p><strong>Дата регистрации:</strong> {{ user.registration_date|date:"j E Y" }}</p>
+        <p><strong>Роль:</strong> 
+            {% if user.role == 'admin' %}Администратор
+            {% else %}Пользователь
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="books-output-div">
+        <h3>Мои книги</h3>
+        {% if ownerships %}
+            <ul style="list-style: none; padding: 0;">
+                {% for ownership in ownerships %}
+                    <li style="border-bottom: 1px solid #e0e0e0; padding: 15px 0;">
+                        <strong>{{ ownership.book.name }}</strong> — {{ ownership.book.author }}
+                        <br>
+                        <span style="font-size: 0.9rem; color: #555;">
+                            Взята: {{ ownership.start_date|date:"d.m.Y H:i" }}
+                        </span>
+                        <br>
+                        {% if ownership.end_date %}
+                            <span style="font-size: 0.9rem; color: #28a745;">
+                                Возвращена: {{ ownership.end_date|date:"d.m.Y H:i" }}
+                            </span>
+                        {% else %}
+                            <span style="font-size: 0.9rem; color: #dc3545;">
+                                Ещё не возвращена
+                            </span>
+                            <div class="book-actions" style="margin-top: 8px;">
+                                <a href="{% url 'return-book' ownership.book.id %}" class="btn btn-take" style="background-color: #dc3545; border-color: #b02a37;">Вернуть книгу</a>
+                            </div>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-message">Вы пока не взяли ни одной книги.</p>
+        {% endif %}
+        <div class="book-actions" style="margin-top: 20px;">
+            <a href="{% url 'books-catalog' %}" class="btn btn-detail">← В каталог</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

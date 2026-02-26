@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    {% block head %} {% endblock%}
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock %}</title>
+    <script src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+<header class="header">
+    <div class="left">
+        <a href="{% url 'home' %}" class="nav-link">Главная</a>
+        <a href="{% url 'books-catalog' %}" class="nav-link">Каталог</a>
+        <a href="#" class="nav-link">Поиск</a>
+    </div>
+    <div class="right">
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}" class="nav-link">Профиль</a>
+        {% else %}
+            <a href="{% url 'register' %}" class="nav-link">Регистрация</a>
+            <a href="{% url 'login' %}" class="nav-link">Вход</a>
+        {% endif %}
+    </div>
+</header>
+    {% block content %} 
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends 'LibraryProject/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/books-catalog.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="books-catalog-div">
+    <div class="books-output-div">
+        <h2>{{ book.name }}</h2>
+        <p><strong>Автор:</strong> {{ book.author }}</p>
+        <p><strong>Жанр:</strong> {{ book.genre }}</p>  
+        <p><strong>Описание книги:</strong> {{ book.description }}</p>  
+        <p><strong>Дата написания:</strong> {{ book.release_date|date:"j E Y" }} года</p>
+        <p><strong>Доступно экземпляров:</strong> {{ book.available_copies }}</p>
+
+
+        <div class="book-actions">
+            {% if book.is_available %}
+                <a href="{% url 'take-book' book.id %}" class="btn btn-take">Взять книгу</a>
+            {% else %}
+                <span class="btn btn-disabled">Нет в наличии</span>
+            {% endif %}
+            <a href="{% url 'books-catalog' %}" class="btn btn-detail">← Назад к каталогу</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

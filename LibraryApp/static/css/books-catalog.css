@@ -1,0 +1,257 @@
+.books-catalog-div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    background-color: #f0f0f0;  
+    min-height: 100vh;
+}
+
+.books-output-div {
+    background-color: #ffffff;  
+    border: 1px solid #d6d6d6;  
+    border-radius: 16px;       
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 24px 28px;
+    margin: 16px 0;
+    width: 100%;
+    max-width: 700px;           
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    line-height: 1.6;
+    color: #2c2c2c;             
+    transition: transform 0.2s, box-shadow 0.2s; 
+    font-size: 1.1rem;
+}
+
+.books-output-div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.08);
+    border-color: #b3b3b3;
+}
+
+.books-output-div strong,
+.books-output-div b {
+    color: #4f4f4f;             
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .books-output-div {
+        padding: 18px 16px;
+        font-size: 1rem;
+        max-width: 95%;
+    }
+}
+
+.book-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 30px;        
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-detail {
+    background-color: #e0e0e0;   
+    color: #2c2c2c;
+    border-color: #b3b3b3;
+}
+
+.btn-detail:hover {
+    background-color: #d0d0d0;
+    border-color: #8f8f8f;
+}
+
+.btn-take {
+    background-color: #a0a0a0;   
+    color: white;
+    border-color: #6f6f6f;
+}
+
+.btn-take:hover {
+    background-color: #8a8a8a;
+    border-color: #5a5a5a;
+}
+
+.btn-return {
+    background-color: #dc3545;
+    color: white;
+    border-color: #b02a37;
+}
+
+.btn-return:hover {
+    background-color: #c82333;
+    border-color: #a71d2a;
+}
+
+.btn-disabled {
+    background-color: #b3b3b3;
+    color: #5a5a5a;
+    border-color: #8f8f8f;
+    cursor: not-allowed;
+    opacity: 0.6;
+    padding: 10px 20px;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 20px auto;
+    max-width: 700px;
+}
+
+.messages li {
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.empty-message {
+    color: #666;
+    font-style: italic;
+}
+
+.borrow-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.borrow-item {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 15px 0;
+}
+
+.borrow-item:last-child {
+    border-bottom: none;
+}
+
+.borrow-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.borrow-meta {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 4px 0;
+}
+
+.borrow-status {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.status-active {
+    color: #dc3545; 
+}
+
+.status-returned {
+    color: #28a745; 
+}
+
+/* Фильтр книг в левом углу */
+.book-filter-div {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 15px 0 15px 20px;
+    padding: 0;
+    max-width: 100%;
+    align-self: flex-start;
+}
+
+.book-filter-div a {
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    background-color: #e0e0e0;
+    color: #4a4a4a;
+    border: 1px solid #b3b3b3;
+    text-transform: none;
+    letter-spacing: normal;
+    box-shadow: none;
+}
+
+.book-filter-div a:first-child:hover,
+.book-filter-div a:last-child:hover {
+    background-color: #c0c0c0;
+    color: #2c2c2c;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.book-filter-div a.active {
+    background-color: #6c6c6c !important;
+    color: white !important;
+    border-color: #4a4a4a !important;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .book-filter-div {
+        margin: 10px 0 10px 15px;
+    }
+    
+    .book-filter-div a {
+        padding: 4px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Стили для выделения доступных книг */
+.available-highlight {
+    border-left: 5px solid #4a4a4a;
+    background: linear-gradient(to right, #f8f8f8, #ffffff);
+}
+
+.available-badge {
+    display: inline-block;
+    background-color: #4a4a4a;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.empty-message a {
+    color: #4a4a4a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.empty-message a:hover {
+    text-decoration: underline;
+}

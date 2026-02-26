@@ -1,0 +1,39 @@
+{% extends 'LibraryProject/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/books-catalog.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="book-filter-div">
+    <a href="{% url 'books-catalog' %}" {% if request.path == '/books-catalog/' %}class="active"{% endif %}>Все книги</a>
+    <a href="{% url 'book-filter-list' %}" {% if request.path == '/book-filter-list' %}class="active"{% endif %}>В наличии</a>
+</div>
+
+<div class="books-catalog-div">
+    
+    {% for book in books %}
+        <div class="books-output-div">
+            <div class="book-info">
+                <span class="book-title">Название книги: {{ book.name }}</span><br>
+                <span class="book-genre">Жанр: {{ book.ganre }}</span><br>
+                <span class="book-author">Автор: {{ book.author }}</span><br>
+                <span class="book-date">Дата написания: {{ book.release_date|date:"j E Y" }} года</span><br>
+                <span class="book-copies">В наличии: {{ book.available_copies }} шт.</span>
+            </div>
+            <div class="book-actions">
+                <a href="{% url 'book_detail' book.id %}" class="btn btn-detail">Подробнее</a>
+                <form action="{% url 'take-book' %}" method="post" class="take-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="book_id" value="{{ book.id }}">
+                    <button type="submit" class="btn btn-take">Взять книгу</button>
+                </form>
+            </div>
+        </div>
+    {% empty %}
+        <p class="empty-message">Не удалось получить данные.</p>
+    {% endfor %}
+</div>
+{% endblock %}

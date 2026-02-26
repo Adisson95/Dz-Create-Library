@@ -1,0 +1,14 @@
+{% extends 'LibraryProject/base.html' %}
+
+{% load static %}
+
+{% block content %}
+<main>
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit">Войти</button>
+        <a href="{% url 'register' %}">Регистрация</a>
+    </form>
+</main>
+{% endblock %}
